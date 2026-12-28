@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+html, body, #root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #06090f;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.glass {
+  background: rgba(10, 14, 24, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.fade-in { animation: fadeIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes comboPop {
+  0% { transform: scale(1.5); opacity: 0; }
+  40% { transform: scale(0.95); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.combo-pop { animation: comboPop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes milestonePop {
+  0% { transform: scale(0.4) rotate(-4deg); opacity: 0; filter: blur(8px); }
+  25% { transform: scale(1.15) rotate(1deg); opacity: 1; filter: blur(0); }
+  40% { transform: scale(1); }
+  80% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.1) translateY(-20px); opacity: 0; }
+}
+.milestone-pop { animation: milestonePop 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes playPulse {
+  0%, 100% { box-shadow: 0 10px 40px rgba(220, 40, 60, 0.45); }
+  50% { box-shadow: 0 10px 60px rgba(255, 90, 110, 0.75); }
+}
+.play-btn { animation: playPulse 1.8s ease-in-out infinite; }
+
+@keyframes newBest {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.newbest { animation: newBest 1s ease-in-out infinite; }
